@@ -605,7 +605,7 @@ float accentKnob = params[ACCENT_PARAM].getValue();
 
         bool seqPitch = seq.on && !inputs[VOCT_INPUT].isConnected();
         bool seqGate = seq.on && !inputs[EG_INPUT].isConnected();
-        int voices = seqPitch ? clamp(seq.ch, 1, 4) : std::max(1, inputs[VOCT_INPUT].getChannels());
+        int voices = seqPitch ? clamp(seq.ch, 1, 4) : clamp(inputs[VOCT_INPUT].getChannels(), 1, (int) MAX_VOICES);   // 9-16 channels in: the first 8 play (RareBreeds #1: more overran the voice arrays)
         outputs[SINE_OUT].setChannels(voices);
         outputs[TRI_OUTPUT].setChannels(voices);
         outputs[SQR_OUTPUT].setChannels(voices);
@@ -1358,9 +1358,11 @@ w->addParam(createParamCentered<Trimpot>(mm(56.f, 57.f), module, SynTHBloK::KEYT
         if (!essential) w->addInput(createInputCentered<BlackJack>(mm(56.f, 50.f), module, SynTHBloK::KEYTRACK_INPUT));
         else {
             const float cx = 117.5f;
-            w->addInput(createInputCentered<BlackJack>(mm(cx, 12.8f), module, SynTHBloK::CLOCK_IN_INPUT));
-            w->addOutput(createOutputCentered<BlackJack>(mm(cx, 25.4f), module, SynTHBloK::CLOCK_OUT_OUTPUT));
-            w->addInput(createInputCentered<BlackJack>(mm(cx, 38.f), module, SynTHBloK::RESET_INPUT));
+            // (Nov 26 2026, Nick) MTX QUAD only: CLOCK IN / CLOCK OUT / RESET (+ RUN in SynTHBloKMtxQuad.cpp) moved 2.5 mm down
+            // so each label fits above its jack inside the card (labels in res/SynTHBloKMtxQuad.svg)
+            w->addInput(createInputCentered<BlackJack>(mm(cx, 15.3f), module, SynTHBloK::CLOCK_IN_INPUT));
+            w->addOutput(createOutputCentered<BlackJack>(mm(cx, 27.9f), module, SynTHBloK::CLOCK_OUT_OUTPUT));
+            w->addInput(createInputCentered<BlackJack>(mm(cx, 40.5f), module, SynTHBloK::RESET_INPUT));
             w->addOutput(createOutputCentered<BlackJack>(mm(cx, 105.5f), module, SynTHBloK::STEREO_L_OUTPUT));
             w->addOutput(createOutputCentered<BlackJack>(mm(cx, 116.3f), module, SynTHBloK::STEREO_R_OUTPUT));
         }

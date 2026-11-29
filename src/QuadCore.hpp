@@ -1257,7 +1257,10 @@ inline void addQuadJackLabel(ModuleWidget* w, float xMm, float yMm, const char* 
 
 inline void addQuadControls(ModuleWidget* w, SynTHBloK* module, float ox, bool essential = false) {
         using namespace rack::componentlibrary;
-        auto mm = [=](float x, float y) { return mm2px(Vec(x + ox, y)); };
+        // (polish Nov 29 2026) MTX QUAD (essential) sits 1.7 mm higher so its card ends above VCV's bottom screw spot;
+        // the free QUAD is unchanged (oy 0)
+        const float oy = essential ? -1.7f : 0.f;
+        auto mm = [=](float x, float y) { return mm2px(Vec(x + ox, y + oy)); };
 
   w->addChild(createLightCentered<SmallLight<GreenLight>>(mm(15.00f, 32.00f),module,SynTHBloK::VOICE_BUTTON_LIGHT));;
 w->addParam(createParamCentered<TL1105>(mm(15.0f, 32.0f), module, SynTHBloK::VOICE_SELECT_PARAM));
@@ -1326,13 +1329,16 @@ w->addChild(vdisp);
         }
         w->addParam(createParamCentered<RoundSmallBlackKnob>(mm(66.f, 117.f), module, SynTHBloK::MIX_OUT_LEVEL_PARAM));
         if (!essential) {
-        w->addOutput(createOutputCentered<BlackJack>(mm(118.f, 113.f), module, SynTHBloK::LFO_TRI_OUTPUT));
-        w->addOutput(createOutputCentered<BlackJack>(mm(132.f, 113.f), module, SynTHBloK::LFO_SQR_OUTPUT));
+        w->addOutput(createOutputCentered<BlackJack>(mm(118.f, 112.f), module, SynTHBloK::LFO_TRI_OUTPUT));
+        w->addOutput(createOutputCentered<BlackJack>(mm(132.f, 112.f), module, SynTHBloK::LFO_SQR_OUTPUT));
         }
-        w->addParam(createParamCentered<Trimpot>(mm(102.f, 108.f), module, SynTHBloK::LFO_FADE_PARAM));
-        w->addParam(createParamCentered<CKSS>(mm(90.f, 108.f), module, SynTHBloK::LFO_RETRIG_PARAM));
-        w->addParam(createParamCentered<CKSS>(mm(90.f, 118.f), module, SynTHBloK::LFO_SYNC_PARAM));
-        w->addParam(createParamCentered<Trimpot>(mm(102.f, 118.f), module, SynTHBloK::LFO_MORPH_PARAM));
+        // Panel polish (Nov 29 2026, SINGLES chat, Nick OK): on the free Quad the LFO ADVANCED controls sit in one row at y 112 (x 79.5 / 89 / 98.5 / 108)
+        // (level with LFO TRI / SQR OUT, labels inside the frame); MTX QUAD (essential) keeps the 2 x 2 block.
+        const float lfoRow = 112.f;
+        w->addParam(createParamCentered<Trimpot>(essential ? mm(102.f, 108.f) : mm(98.5f, lfoRow), module, SynTHBloK::LFO_FADE_PARAM));
+        w->addParam(createParamCentered<CKSS>(essential ? mm(90.f, 108.f) : mm(79.5f, lfoRow), module, SynTHBloK::LFO_RETRIG_PARAM));
+        w->addParam(createParamCentered<CKSS>(essential ? mm(90.f, 118.f) : mm(89.f, lfoRow), module, SynTHBloK::LFO_SYNC_PARAM));
+        w->addParam(createParamCentered<Trimpot>(essential ? mm(102.f, 118.f) : mm(108.f, lfoRow), module, SynTHBloK::LFO_MORPH_PARAM));
         if (!essential) {
         w->addInput(createInputCentered<BlackJack>(mm(118.f, 12.8f), module, SynTHBloK::CLOCK_IN_INPUT));
         w->addOutput(createOutputCentered<BlackJack>(mm(132.f, 12.8f), module, SynTHBloK::CLOCK_OUT_OUTPUT));
@@ -1349,10 +1355,10 @@ w->addChild(vdisp);
             w->addChild(cd);
         }
         if (!essential) {
-        w->addOutput(createOutputCentered<BlackJack>(mm(14.f, 116.f), module, SynTHBloK::STEREO_L_OUTPUT));   // (centred where the 8 mm jack's middle was: the small jack stays on its spot)
-        w->addOutput(createOutputCentered<BlackJack>(mm(25.f, 116.f), module, SynTHBloK::STEREO_R_OUTPUT));
-        addQuadJackLabel(w, 14.f, 121.4f, "L OUT");
-        addQuadJackLabel(w, 25.f, 121.4f, "R OUT");
+        w->addOutput(createOutputCentered<BlackJack>(mm(15.f, 117.f), module, SynTHBloK::STEREO_L_OUTPUT));   // (centred where the 8 mm jack's middle was: the small jack stays on its spot)
+        w->addOutput(createOutputCentered<BlackJack>(mm(26.f, 117.f), module, SynTHBloK::STEREO_R_OUTPUT));   // polish: L under SINE/BLADE (x 15), R under the knob column (x 26)
+        addQuadJackLabel(w, 15.f, 121.98f, "L OUT");
+        addQuadJackLabel(w, 26.f, 121.98f, "R OUT");
         }
 w->addParam(createParamCentered<Trimpot>(mm(56.f, 57.f), module, SynTHBloK::KEYTRACK_PARAM));
         if (!essential) w->addInput(createInputCentered<BlackJack>(mm(56.f, 50.f), module, SynTHBloK::KEYTRACK_INPUT));

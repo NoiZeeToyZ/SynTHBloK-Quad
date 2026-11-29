@@ -14,10 +14,9 @@ struct SynTHBloKWidget : ModuleWidget {
 
         using namespace rack::componentlibrary;
 
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(138.62f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 125.0f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(138.62f, 125.0f))));
+        // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
+        addStdScrews(this);
+        addNztFooter(this);
 
         addQuadControls(this, module, 0.f);
     }

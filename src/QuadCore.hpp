@@ -1355,10 +1355,17 @@ w->addChild(vdisp);
             w->addChild(cd);
         }
         if (!essential) {
-        w->addOutput(createOutputCentered<BlackJack>(mm(15.f, 117.f), module, SynTHBloK::STEREO_L_OUTPUT));   // (centred where the 8 mm jack's middle was: the small jack stays on its spot)
-        w->addOutput(createOutputCentered<BlackJack>(mm(26.f, 117.f), module, SynTHBloK::STEREO_R_OUTPUT));   // polish: L under SINE/BLADE (x 15), R under the knob column (x 26)
-        addQuadJackLabel(w, 15.f, 121.98f, "L OUT");
-        addQuadJackLabel(w, 26.f, 121.98f, "R OUT");
+        {   // output plate (Nov 28 2026): L/R pair at 10 mm, one "L OUT R" caption, all inside the plate
+            const Vec p0 = mm(10.3f, 111.4f), p1 = mm(30.7f, 122.5f);
+            NztOutPlate* pl = createWidget<NztOutPlate>(p0);
+            pl->box.size = p1.minus(p0);
+            w->addChild(pl);
+        }
+        w->addOutput(createOutputCentered<BlackJack>(mm(15.5f, 116.4f), module, SynTHBloK::STEREO_L_OUTPUT));
+        w->addOutput(createOutputCentered<BlackJack>(mm(25.5f, 116.4f), module, SynTHBloK::STEREO_R_OUTPUT));
+        addQuadJackLabel(w, 15.5f + ox, 121.1f + oy, "L");
+        addQuadJackLabel(w, 20.5f + ox, 121.1f + oy, "OUT");
+        addQuadJackLabel(w, 25.5f + ox, 121.1f + oy, "R");
         }
 w->addParam(createParamCentered<Trimpot>(mm(56.f, 57.f), module, SynTHBloK::KEYTRACK_PARAM));
         if (!essential) w->addInput(createInputCentered<BlackJack>(mm(56.f, 50.f), module, SynTHBloK::KEYTRACK_INPUT));

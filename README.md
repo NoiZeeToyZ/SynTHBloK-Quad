@@ -3,7 +3,7 @@
 A free VCV Rack 2 module by **NoiZee ToyZ**, part of **[SynTHBloK](https://github.com/NoiZeeToyZ/SynTHBloK)**.
 
 > **To use it, install SynTHBloK.** This repo shows the module's code, pictures and history. The module itself ships
-> in SynTHBloK 2.4.1, the one free plugin with all 31 NoiZee ToyZ modules, so it never shows up twice in your rack.
+> in SynTHBloK 2.4.3, the one free plugin with all 31 NoiZee ToyZ modules, so it never shows up twice in your rack.
 > In VCV Rack: **Library**, search **SynTHBloK**, **Add**. Or download it from the [SynTHBloK releases](https://github.com/NoiZeeToyZ/SynTHBloK/releases).
 
 <img src="images/Quad.png" height="380" alt="QUAD in VCV Rack">
@@ -75,7 +75,7 @@ QUAD stays silent until something is patched into **1V/O IN**, **EG IN**, **FLT 
 | Jack | What it does |
 |---|---|
 | **IN**, **OUT** (top) | Clock in and clock out. A cable in IN takes over from the CLOCK knob. |
-| **RESET** | Has no effect in version 2.4.1 |
+| **RESET** | A trigger restarts the LFO |
 | **1V/O IN** | Notes, 1 volt per octave |
 | **PWM CV IN**, **FM CV IN**, **CUT CV IN**, **MOD CV IN**, **VCA CV IN** | CV for pulse width, pitch, cutoff, wave shape and level |
 | **EG IN** | Gate for the envelope |
@@ -91,13 +91,17 @@ QUAD stays silent until something is patched into **1V/O IN**, **EG IN**, **FLT 
 
 ## In this repo
 
-Module: **QUAD**. Code as in SynTHBloK 2.4.1:
+Module: **QUAD**. Code as in SynTHBloK 2.4.3:
 
 - [`src/BoldFont.hpp`](src/BoldFont.hpp)
 - [`src/Growl_dsp.hpp`](src/Growl_dsp.hpp)
 - [`src/JackRings.hpp`](src/JackRings.hpp)
+- [`src/MixLook.hpp`](src/MixLook.hpp)
 - [`src/NztGrayKnob.hpp`](src/NztGrayKnob.hpp)
+- [`src/NztLook.hpp`](src/NztLook.hpp)
+- [`src/NztSoftKey.hpp`](src/NztSoftKey.hpp)
 - [`src/NztTitleFont.hpp`](src/NztTitleFont.hpp)
+- [`src/NztWordKey.hpp`](src/NztWordKey.hpp)
 - [`src/OledUi.hpp`](src/OledUi.hpp)
 - [`src/QuadCore.hpp`](src/QuadCore.hpp)
 - [`src/SynTHBloK.cpp`](src/SynTHBloK.cpp)
